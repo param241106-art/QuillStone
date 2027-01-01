@@ -1,4 +1,6 @@
-import { useId, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
+import { useEffect, useId, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import { CREATIVE_SERVICES, NOT_SURE } from '@/lib/packages';
 import { useRevealAndCounters } from '@/lib/useRevealAndCounters';
 import { readHoneypot, sendEnquiry } from '@/lib/sendEnquiry';
 import { SITE } from '@/config/site';
@@ -7,8 +9,8 @@ import { FieldShell, Honeypot, PrivacyNote, SendFailed, SuccessPanel } from '@/c
 
 const TOPICS = [
   'Publishing a manuscript',
-  'Brand & marketing work',
-  'Both / not sure yet',
+  ...CREATIVE_SERVICES.map((s) => s.name),
+  NOT_SURE,
   'Something else',
 ];
 
@@ -21,7 +23,7 @@ interface Values {
 type Field = keyof Values;
 type Errors = Partial<Record<Field, string>>;
 
-const EMPTY: Values = { name: '', email: '', topic: TOPICS[0], msg: '' };
+const EMPTY: Values = { name: '', email: '', topic: NOT_SURE, msg: '' };
 const FIELD_ORDER: Field[] = ['name', 'email', 'topic', 'msg'];
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -47,6 +49,14 @@ export function ContactPage() {
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'failed'>('idle');
   const [mailto, setMailto] = useState('');
+
+  // Service links carry a project type. Only accept a topic from the menu.
+  const [params] = useSearchParams();
+  const project = params.get('project');
+  useEffect(() => {
+    const service = CREATIVE_SERVICES.find((s) => s.id === project);
+    if (service) setValues((v) => ({ ...v, topic: service.name }));
+  }, [project]);
 
   const idOf = (field: Field) => `${uid}-${field}`;
   const control = (field: Field) => ({
@@ -98,13 +108,13 @@ export function ContactPage() {
       <div className="wrap">
         <div className="contact-grid">
           <div className="reveal">
-            <h1 className="eyebrow">Contact us about self-publishing</h1>
+            <h1 className="eyebrow">Contact Quillstones</h1>
             <h2>
               Start a <em>conversation.</em>
             </h2>
             <p className="intro">
-              Whether it’s a manuscript, a brand, or a half-formed idea — tell us what you’re working
-              on. A real person reads every message.
+              Tell us about your book, ad campaign or film. A few lines about the idea and
+              where you are with it are enough to get started.
             </p>
             <p className="direct">
               Prefer email? <a href={`mailto:${SITE.email}`}>{SITE.email}</a>

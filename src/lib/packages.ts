@@ -57,7 +57,7 @@ export const PACKAGE_CHOICES = [...PACKAGES.map((p) => p.name), NOT_SURE];
 
 /**
  * The individual services, as the site already describes them (see
- * PublishingProcess). Listed on the quote form and in What we do's structured data.
+ * PublishingProcess). Listed on the quote form and in the service catalogue.
  */
 export const PUBLISHING_SERVICES = [
   'Editing & proofreading',
@@ -66,4 +66,32 @@ export const PUBLISHING_SERVICES = [
   'ISBN & metadata',
   'Distribution (Amazon KDP, IngramSpark, Draft2Digital)',
   'Book marketing & launch',
+];
+
+/** Shared by Products & Services, both enquiry forms and the service catalogue. */
+export const CREATIVE_SERVICES = [
+  {
+    id: 'advertisements',
+    name: 'Advertisements',
+    description: 'What should people remember about your brand? We develop the concept, script and visuals for an ad that gets your message across in seconds.',
+    action: 'Discuss an advertisement',
+  },
+  {
+    id: 'short-films',
+    name: 'Short films',
+    description: 'A conversation, a chance meeting or a single decision can carry a whole film. We help you build a short script around that moment and find the right ending.',
+    action: 'Discuss a short film',
+  },
+  {
+    id: 'feature-films',
+    name: 'Feature films',
+    description: 'Bring us a premise, a novel or a screenplay in progress. We work with you on the characters, structure and scenes that sustain a feature-length story.',
+    action: 'Discuss a feature film',
+  },
+  {
+    id: 'marketing',
+    name: 'Brand & marketing',
+    description: 'We help you define your brand’s voice and identity, plan content for the channels your audience uses and measure the response.',
+    action: 'Request a proposal',
+  },
 ];

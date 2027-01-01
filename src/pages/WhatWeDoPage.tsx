@@ -1,33 +1,10 @@
 import { useEffect } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { BASE } from '@/lib/assets';
+import { CREATIVE_SERVICES } from '@/lib/packages';
 import { useRevealAndCounters } from '@/lib/useRevealAndCounters';
 
-const BODY_HTML = `
-<section class="paths page-head" id="paths">
-  <div class="wrap">
-    <div class="lead reveal">
-      <h1 class="eyebrow">Self-publishing services</h1>
-      <h2>Two doors into <em>one house.</em></h2>
-      <p>Tell us which you are, and we'll point you the right way. The craft behind both is the same.</p>
-    </div>
-    <div class="path-grid">
-      <div class="path pub reveal" id="publishing">
-        <div class="tagline">The Word — Publishing</div>
-        <h3>You have a manuscript.</h3>
-        <p>We help authors self-publish books they’re proud of. You keep your copyright, and we handle everything between manuscript and marketplace, with honest guidance at every stage.</p>
-        <a class="go" href="${BASE}?scroll=submit" aria-label="Submit a manuscript">Submit a manuscript →</a>
-      </div>
-      <div class="path mkt reveal" id="marketing">
-        <div class="tagline">The Signal — Marketing</div>
-        <h3>You're building a brand.</h3>
-        <p>Positioning, identity, and voice — then content, channels, and analytics. Strategy before noise, narrative before reach. We start with what you actually need.</p>
-        <a class="go" href="${BASE}contact" aria-label="Request a proposal">Request a proposal →</a>
-      </div>
-    </div>
-  </div>
-</section>
-
+const PUBLISHING_HTML = `
 <section class="services" id="services">
   <div class="wrap">
     <div class="lead reveal">
@@ -90,5 +67,31 @@ export function WhatWeDoPage() {
     if (el) requestAnimationFrame(() => el.scrollIntoView({ block: 'start' }));
   }, [params]);
 
-  return <div dangerouslySetInnerHTML={{ __html: BODY_HTML }} />;
+  return (
+    <>
+      <section className="paths page-head" id="paths">
+        <div className="wrap">
+          <div className="lead reveal">
+            <h1 className="eyebrow">Products &amp; Services</h1>
+            <h2>Self-publishing &amp; <em>creative ventures</em></h2>
+          </div>
+          <div className="path-grid">
+            <article className="path pub reveal" id="publishing">
+              <h3>Self-publishing</h3>
+              <p>We edit, design and distribute your book in print and as an eBook. You keep your copyright and choose the services you need, from a final proofread to a full launch.</p>
+              <Link className="go" to="/?scroll=submit">Submit a manuscript →</Link>
+            </article>
+            {CREATIVE_SERVICES.map(({ id, name, description, action }) => (
+              <article key={id} className="path mkt reveal" id={id}>
+                <h3>{name}</h3>
+                <p>{description}</p>
+                <Link className="go" to={`/contact?project=${id}`}>{action} →</Link>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+      <div dangerouslySetInnerHTML={{ __html: PUBLISHING_HTML }} />
+    </>
+  );
 }
