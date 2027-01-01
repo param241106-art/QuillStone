@@ -26,13 +26,13 @@ const HERO_HTML = `
   <div class="wrap">
     <div class="logo-space" id="logoSpace" style="height:calc(min(${HERO_LOGO_WIDTH}px, 62vw, ${HERO_LOGO_MAX_VH * 100}vh) * ${LOGO_AR})"></div>
     <div class="hero-copy" id="heroCopy">
-      <h1 class="kicker reveal">Self-Publishing for Authors</h1>
-      <p class="hero-tag reveal">Your story, <span class="c-teal">published.</span><br>Your book, <span class="c-coral">worldwide.</span></p>
-      <p class="hero-sub reveal">From editing and cover design to ISBNs and distribution on Amazon KDP, IngramSpark and Draft2Digital, we take your manuscript to readers around the world.</p>
+      <h1 class="kicker reveal">Self-publishing, advertising &amp; film</h1>
+      <p class="hero-tag reveal">Your story, <span class="c-teal">in print.</span><br>Your story, <span class="c-coral">on screen.</span></p>
+      <p class="hero-sub reveal">We help authors publish books for readers worldwide. We also work with brands and filmmakers on advertisements, short films and feature films.</p>
       <div class="hero-cta reveal">
         <a href="${BASE}?scroll=submit" data-scroll-to="submit" class="pill teal">Submit Manuscript</a>
         <a href="${BASE}?scroll=packages" data-scroll-to="packages" class="pill ghost">View Publishing Packages</a>
-        <a href="${BASE}contact" class="plainlink" aria-label="Or just say hello">or just say hello →</a>
+        <a href="${BASE}what-we-do" class="plainlink">Explore creative ventures →</a>
       </div>
       ${TRUST_HTML}
     </div>

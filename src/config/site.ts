@@ -24,7 +24,7 @@ export const SITE = {
   whatsapp: '919002650816',
 
   /** Pre-filled text when a visitor opens WhatsApp from the site. */
-  whatsappMessage: 'Hi Quillstones, I’d like to know more about publishing my book.',
+  whatsappMessage: 'Hi Quillstones, I’d like to discuss a project with you.',
 
   // No public postal address. Add lines here (one per entry) to show one in the footer.
   address: [] as string[],

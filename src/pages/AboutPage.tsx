@@ -9,11 +9,12 @@ const BODY_HTML = `
   <div class="wrap">
     <div class="lead reveal">
       <h1 class="eyebrow">About Quillstones</h1>
-      <h2>A small studio for <em>finished books.</em></h2>
-      <p>We take an author’s manuscript and do everything between “it’s written” and “it’s on sale”.</p>
+      <h2>A small studio for <em>books, ads and films.</em></h2>
+      <p>Based in India, we work with authors, brands and filmmakers.</p>
     </div>
     <div class="prose reveal">
-      <p>Quillstones is a self-publishing studio based in India. We edit, design and format books, assign ISBNs and metadata, and get them listed on Amazon KDP, IngramSpark and Draft2Digital, so a finished manuscript becomes a book readers can buy around the world.</p>
+      <p>We help authors self-publish. We edit, design and format books, assign ISBNs and metadata, and get them listed on Amazon KDP, IngramSpark and Draft2Digital, so a finished manuscript becomes a book readers can buy around the world.</p>
+      <p>Our <a href="${BASE}what-we-do">creative ventures</a> include advertisements, short films and feature films. You can come to us with a campaign brief, a draft screenplay or just the first scene of a story.</p>
 
       <h2>We’re new, and we’ll say so</h2>
       <p>Quillstones has only just opened. We don’t have a shelf of past titles to show you yet, and we won’t pretend otherwise. What we can offer is a clear process, written terms, and a straight answer before you pay anything.</p>
@@ -32,6 +33,7 @@ const BODY_HTML = `
         <li>First-time authors with a finished or nearly finished manuscript.</li>
         <li>Authors who have self-published before and want a better-produced next book.</li>
         <li>Educators and small publishers who need editing, design or production help.</li>
+        <li>Brands, screenwriters and filmmakers developing an ad or a film.</li>
       </ul>
       <p>We also take on brand and marketing work (positioning, identity, content and channels) for authors and small businesses building an audience.</p>
 

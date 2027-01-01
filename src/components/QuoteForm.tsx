@@ -1,7 +1,7 @@
 import { useId, useRef, useState, type ChangeEvent, type FormEvent, type ReactNode } from 'react';
 import { readHoneypot, sendEnquiry } from '@/lib/sendEnquiry';
 import { FieldShell, Honeypot, PrivacyNote, SendFailed, SuccessPanel } from '@/components/FormParts';
-import { NOT_SURE, PUBLISHING_SERVICES } from '@/lib/packages';
+import { CREATIVE_SERVICES, NOT_SURE, PUBLISHING_SERVICES } from '@/lib/packages';
 
 const ROLES = [
   { value: 'Author', label: 'An author' },
@@ -9,7 +9,15 @@ const ROLES = [
   { value: 'Educator', label: 'An educator' },
 ];
 
-const SERVICES = ['Complete publishing package', ...PUBLISHING_SERVICES, NOT_SURE];
+const BOOK_SERVICES = ['Complete publishing package', ...PUBLISHING_SERVICES];
+const ALL_SERVICES = [...BOOK_SERVICES, ...CREATIVE_SERVICES.map((s) => s.name)];
+const ALL_ROLES = [
+  ...ROLES,
+  { value: 'Brand', label: 'A brand or agency' },
+  { value: 'Filmmaker', label: 'A filmmaker' },
+  { value: 'Screenwriter', label: 'A screenwriter' },
+  { value: 'Other', label: 'Other' },
+];
 
 interface Values {
   name: string;
@@ -60,6 +68,7 @@ interface QuoteFormProps {
  */
 export function QuoteForm({ placement, title, intro, layout = 'band', headingLevel = 'h2' }: QuoteFormProps) {
   const uid = useId();
+  const booksOnly = placement === 'packages';
   const formRef = useRef<HTMLFormElement>(null);
   const [values, setValues] = useState<Values>(EMPTY);
   const [errors, setErrors] = useState<Errors>({});
@@ -164,7 +173,7 @@ export function QuoteForm({ placement, title, intro, layout = 'band', headingLev
             <FieldShell id={idOf('role')} label="I am" error={errors.role}>
               <select {...control('role')}>
                 <option value="">Choose one</option>
-                {ROLES.map((r) => (
+                {(booksOnly ? ROLES : ALL_ROLES).map((r) => (
                   <option key={r.value} value={r.value}>
                     {r.label}
                   </option>
@@ -174,9 +183,10 @@ export function QuoteForm({ placement, title, intro, layout = 'band', headingLev
             <FieldShell id={idOf('service')} label="Service" error={errors.service}>
               <select {...control('service')}>
                 <option value="">Choose a service</option>
-                {SERVICES.map((s) => (
+                {(booksOnly ? BOOK_SERVICES : ALL_SERVICES).map((s) => (
                   <option key={s}>{s}</option>
                 ))}
+                <option>{NOT_SURE}</option>
               </select>
             </FieldShell>
             <button

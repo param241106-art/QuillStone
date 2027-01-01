@@ -11,7 +11,7 @@ import { CookieNotice } from '@/components/CookieNotice';
 // Our work joins the nav once it has something to show (see HAS_PUBLISHED_WORK).
 const NAV_ITEMS = [
   { to: '/', label: 'Home', end: true },
-  { to: '/what-we-do', label: 'What we do' },
+  { to: '/what-we-do', label: 'Products & Services' },
   ...(HAS_PUBLISHED_WORK ? [{ to: '/our-work', label: 'Our work' }] : []),
   { to: '/how-it-works', label: 'How it works' },
   { to: '/about', label: 'About' },
@@ -810,8 +810,8 @@ export function Layout() {
             <div className="foot-brand">
               <img className="foot-logo" data-dust-anchor src={LOGO} alt="Quillstones" width={827} height={834} />
               <p>
-                Our mission is to help every author publish a book they’re proud of — and put it in
-                readers’ hands around the world.
+                We help authors publish their books and work with brands and filmmakers
+                on advertisements, short films and feature films.
               </p>
               <a className="email" href={`mailto:${SITE.email}`}>
                 {SITE.email}
@@ -850,7 +850,7 @@ export function Layout() {
                 layout="stacked"
                 title={
                   <>
-                    Ready to <em>publish?</em>
+                    Have a <em>project?</em>
                   </>
                 }
                 intro="Get a free, no-obligation quote."

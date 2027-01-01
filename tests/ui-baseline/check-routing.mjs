@@ -107,23 +107,38 @@ for (const [from, to] of [
 }
 
 // raw-HTML links navigate in-app, and update the head tags
-await page.goto(base + '/what-we-do', { waitUntil: 'networkidle' });
+await page.goto(base + '/', { waitUntil: 'networkidle' });
 await page.evaluate(() => (window.__sameDocument = true));
-await page.click('a.go >> nth=1'); // "Request a proposal" -> /contact
-await page.waitForURL('**/contact');
+await page.click('.hero-cta a.plainlink');
+await page.waitForURL('**/what-we-do');
 // the URL changes a moment before Layout swaps the head tags for the new route
-await page.waitForFunction(() => document.title.startsWith('Contact'), null, { timeout: 5000 }).catch(() => {});
+await page.waitForFunction(() => document.title.startsWith('Products'), null, { timeout: 5000 }).catch(() => {});
 check(
   'raw-HTML link navigates without a page load',
   await page.evaluate(() => window.__sameDocument === true),
 );
 check(
   'head tags follow in-app navigation',
-  (await page.title()).startsWith('Contact') &&
-    (await page.getAttribute('link[rel=canonical]', 'href')).endsWith('/contact') &&
+  (await page.title()).startsWith('Products') &&
+    (await page.getAttribute('link[rel=canonical]', 'href')).endsWith('/what-we-do') &&
     (await page.locator('[data-head]').count()) > 10,
   await page.title(),
 );
+
+// Each creative service should open the contact form with its own topic.
+for (const [id, topic] of [
+  ['advertisements', 'Advertisements'],
+  ['short-films', 'Short films'],
+  ['feature-films', 'Feature films'],
+  ['marketing', 'Brand & marketing'],
+]) {
+  await page.click(`#${id} a.go`);
+  await page.waitForURL(`**/contact?project=${id}`);
+  await page.waitForFunction((value) => document.querySelector('select[name="topic"]')?.value === value,
+    topic, { timeout: 5000 }).catch(() => {});
+  check(`contact topic for ${id}`, (await page.inputValue('select[name="topic"]')) === topic);
+  await page.goBack();
+}
 
 // ?scroll= links
 await page.goto(base + '/our-work', { waitUntil: 'networkidle' });

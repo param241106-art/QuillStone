@@ -84,7 +84,7 @@ main:focus{outline:none}
 .hero-tag .c-coral{background:linear-gradient(120deg,var(--gold),var(--coral));-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero-sub{color:var(--muted);font-size:1.08rem;line-height:1.65;max-width:52ch;margin:1.5rem auto 2.1rem}
 .hero-cta{display:flex;gap:1rem;flex-wrap:wrap;align-items:center;justify-content:center}
-.hero-cta .plainlink{color:var(--muted);text-decoration:none;font-size:.92rem;border-bottom:1px solid var(--hair);padding-bottom:2px;transition:color .3s,border-color .3s}
+.hero-cta .plainlink{color:var(--coral);text-decoration:none;font-size:.92rem;border-bottom:1px solid var(--hair);padding-bottom:2px;transition:color .3s,border-color .3s}
 .hero-cta .plainlink:hover{color:var(--gold);border-color:var(--gold)}
 .hero-trust{margin-top:2.1rem;font-size:.82rem;letter-spacing:.06em;color:var(--faint);display:flex;align-items:center;gap:.7rem;justify-content:center}
 .hero-trust .dot{width:5px;height:5px;border-radius:50%;background:var(--teal)}
@@ -103,21 +103,28 @@ body .page-head{padding-top:9rem}
 .paths .lead{text-align:center;margin-bottom:2.6rem}
 .paths .lead .eyebrow{font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-soft);font-weight:600;margin-bottom:.9rem}
 .paths .lead h2{font-family:"Playfair Display","Playfair Display Fallback",serif;font-weight:600;font-size:clamp(1.9rem,4vw,2.8rem)}
-.paths .lead p{color:var(--muted);max-width:48ch;margin:1rem auto 0;line-height:1.6}
+.paths .lead h2 em{color:var(--gold)}
 .path-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
-.path{border-radius:16px;padding:2.4rem;border:1px solid var(--hair);position:relative;overflow:hidden;transition:transform .4s cubic-bezier(.2,.7,.2,1),border-color .4s}
+.path{display:flex;flex-direction:column;align-items:flex-start;border-radius:16px;padding:clamp(1.5rem,3vw,2.2rem);border:1px solid var(--hair);position:relative;overflow:hidden;transition:transform .4s cubic-bezier(.2,.7,.2,1),border-color .4s;scroll-margin-top:6rem}
 .path::before{content:"";position:absolute;inset:0 0 auto 0;height:3px}
 .path.pub::before{background:linear-gradient(90deg,var(--teal),transparent)}
 .path.mkt::before{background:linear-gradient(90deg,var(--coral),transparent)}
-.path.pub{background:linear-gradient(160deg,var(--teal-tint),transparent)}
-.path.mkt{background:linear-gradient(160deg,var(--coral-tint),transparent)}
+.path.pub{background:linear-gradient(160deg,var(--teal-tint),transparent),rgba(11,10,9,.8)}
+.path.mkt{background:linear-gradient(160deg,var(--coral-tint),transparent),rgba(11,10,9,.8)}
 .path:hover{transform:translateY(-5px)}
 .path.pub:hover{border-color:rgba(90,176,166,.4)}.path.mkt:hover{border-color:rgba(212,122,99,.4)}
-.path .tagline{font-size:.7rem;letter-spacing:.28em;text-transform:uppercase;font-weight:600;margin-bottom:1rem}
-.path.pub .tagline{color:var(--teal)}.path.mkt .tagline{color:var(--coral)}
+.path#marketing{grid-column:1/-1;background:linear-gradient(160deg,rgba(203,176,120,.09),transparent),rgba(11,10,9,.8)}
+.path#marketing::before{background:linear-gradient(90deg,var(--gold),transparent)}
+.path#marketing .go{color:var(--gold)}
+.path#marketing:hover{border-color:var(--gold-soft)}
+@media(min-width:901px){
+  .path#marketing{display:grid;grid-template-columns:1fr auto;gap:0 2rem;align-items:center}
+  .path#marketing p{max-width:72ch;margin:0}
+  .path#marketing .go{grid-column:2;grid-row:1/3;margin:0}
+}
 .path h3{font-family:"Playfair Display","Playfair Display Fallback",serif;font-weight:600;font-size:1.7rem;margin-bottom:.7rem}
-.path p{color:var(--muted);line-height:1.6;font-size:.98rem;margin-bottom:1.6rem;max-width:40ch}
-.path .go{text-decoration:none;font-weight:600;font-size:.92rem;display:inline-flex;gap:.5rem;align-items:center;transition:gap .3s}
+.path p{color:var(--muted);line-height:1.6;font-size:.98rem;margin-bottom:1.4rem;max-width:52ch}
+.path .go{margin-top:auto;text-decoration:none;font-weight:600;font-size:.92rem;display:inline-flex;gap:.5rem;align-items:center;transition:gap .3s}
 .path.pub .go{color:var(--teal)}.path.mkt .go{color:var(--coral)}.path .go:hover{gap:.9rem}
 
 /* ---------- MONOGRAM INTERLUDE ---------- */
@@ -575,6 +582,8 @@ html.menu-open{overflow:hidden}
 .foot-legal a:hover{color:var(--gold)}
 @media (max-width:900px){.svc-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){
+  .kicker{font-size:clamp(.65rem,3vw,.78rem);letter-spacing:.19em;text-wrap:balance}
+  .mobile-menu-links a{font-size:clamp(1.4rem,7.2vw,1.8rem)}
   .svc-grid{grid-template-columns:1fr}.doc{padding-bottom:2rem}
   /* the stages table becomes one block per stage */
   .stages thead{display:none}
@@ -623,6 +632,7 @@ html.menu-open{overflow:hidden}
   .faq-toggle{font-size:1.08rem}.submission-done{padding:2rem 1.3rem}
 }
 @media (prefers-reduced-motion:reduce){
+  body:has(.hero) #bgframes{opacity:.15}
   *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
   .reveal{opacity:1;transform:none}
 }

@@ -17,7 +17,7 @@ import { FAQS } from '@/data/faqs';
 import { BOOKS } from '@/data/books';
 import { CLIENTS } from '@/data/clients';
 import { TESTIMONIALS } from '@/data/testimonials';
-import { PACKAGES, PUBLISHING_SERVICES } from '@/lib/packages';
+import { CREATIVE_SERVICES, PACKAGES, PUBLISHING_SERVICES } from '@/lib/packages';
 import { BASE, LOGO, routeOf } from '@/lib/assets';
 
 export const SITE_URL = (import.meta.env.VITE_SITE_URL ?? '')
@@ -43,16 +43,16 @@ export interface PageMeta {
 /** Every route that gets its own HTML file, sitemap entry and head tags. */
 export const PAGES: Record<string, PageMeta> = {
   '/': {
-    title: 'Self-Publishing for Authors — Quillstones',
+    title: 'Self-Publishing, Advertising & Film — Quillstones',
     description:
-      'Self-publishing for authors: editing, cover design, formatting, ISBNs and worldwide distribution on Amazon KDP, IngramSpark and Draft2Digital. Free quote.',
+      'Self-publish your book with worldwide distribution or develop an advertisement, short film or feature film with Quillstones. Get a free quote.',
     label: 'Home',
   },
   '/what-we-do': {
-    title: 'Self-Publishing Services — What We Do — Quillstones',
+    title: 'Products & Services — Quillstones',
     description:
-      'Self-publishing services for authors with a manuscript: editing, design and publishing, with honest guidance at every stage. Plus brand and marketing work.',
-    label: 'What we do',
+      'Explore self-publishing and creative ventures at Quillstones, including advertisements, short films, feature films, branding and marketing.',
+    label: 'Products & Services',
   },
   '/our-work': {
     title: 'Self-Published Books — Our Work — Quillstones',
@@ -68,14 +68,14 @@ export const PAGES: Record<string, PageMeta> = {
     label: 'How it works',
   },
   '/contact': {
-    title: 'Contact Us About Self-Publishing — Quillstones',
-    description: `Ask about self-publishing your book. Email ${SITE.email}, call or WhatsApp us, or send a message. A real person reads every one.`,
+    title: 'Contact Quillstones — Books, Advertising & Film',
+    description: `Tell us about your manuscript, advertising campaign or film. Email ${SITE.email}, call or WhatsApp us, or send a message.`,
     label: 'Contact',
   },
   '/about': {
-    title: 'About Quillstones — Self-Publishing Services in India',
+    title: 'About Quillstones — Publishing, Advertising & Film in India',
     description:
-      'Quillstones helps authors in India self-publish: editing, cover design, formatting, ISBNs and distribution. You keep your copyright. Here’s how we work.',
+      'Meet Quillstones, an Indian studio working with authors, brands and filmmakers on self-published books, advertisements, short films and feature films.',
     label: 'About',
   },
   '/privacy': {
@@ -121,7 +121,7 @@ function organization() {
     url: urlOf('/'),
     logo: `${SITE_URL}/${LOGO.slice(BASE.length)}`,
     description:
-      'Quillstones is a self-publishing services company. It edits, designs, formats and distributes authors’ books on Amazon KDP, IngramSpark and Draft2Digital, and authors keep their copyright.',
+      'Quillstones helps authors self-publish and distribute books worldwide and works with brands and filmmakers on advertisements, short films and feature films.',
     areaServed: AREA_SERVED,
     email: SITE.email,
     ...(hasPhone && {
@@ -208,19 +208,19 @@ function breadcrumb(route: string) {
   };
 }
 
-/** What we do: the self-publishing service as a whole, with each individual service it covers. */
-function servicesCatalog() {
+/** Keep creative work separate from the self-publishing packages. */
+function servicesCatalog(id: string, name: string, services: string[]) {
   return {
     '@type': 'Service',
-    '@id': `${urlOf('/what-we-do')}#self-publishing`,
-    name: 'Self-publishing services',
-    serviceType: 'Self-publishing services',
+    '@id': `${urlOf('/what-we-do')}#${id}`,
+    name,
+    serviceType: name,
     provider: { '@id': ORG_ID },
     areaServed: AREA_SERVED,
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
-      name: 'Self-publishing services',
-      itemListElement: PUBLISHING_SERVICES.map((name) => ({
+      name,
+      itemListElement: services.map((name) => ({
         '@type': 'Offer',
         itemOffered: { '@type': 'Service', name },
       })),
@@ -231,10 +231,16 @@ function servicesCatalog() {
 function structuredData(route: string) {
   if (!PAGES[route]) return null;
   // the home page carries the packages and the FAQ, so the detail lives there
+  const catalogs = route === '/what-we-do'
+    ? [
+        servicesCatalog('self-publishing', 'Self-publishing services', PUBLISHING_SERVICES),
+        servicesCatalog('creative-ventures', 'Creative ventures', CREATIVE_SERVICES.map((s) => s.name)),
+      ]
+    : [];
   const graph =
     route === '/'
       ? [organization(), website(), webPage(route), ...services(), faqPage()]
-      : [webPage(route), breadcrumb(route), ...(route === '/what-we-do' ? [servicesCatalog()] : [])];
+      : [webPage(route), breadcrumb(route), ...catalogs];
   return { '@context': 'https://schema.org', '@graph': graph };
 }
 
